@@ -51,6 +51,7 @@ def test_a_refused_answer_exits_two(tmp_path, monkeypatch, capsys):
 
 
 def test_the_fact_the_cli_prints_itself_is_counted_like_any_other(tmp_path, monkeypatch, capsys):
+    base(tmp_path, monkeypatch)
     os.remove(os.path.join(str(tmp_path), "state.json"))  # every part can still be asked; the state cannot
     code = run.main(["run.py", str(tmp_path)])
     out = capsys.readouterr().out
