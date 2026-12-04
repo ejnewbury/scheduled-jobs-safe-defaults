@@ -27,8 +27,8 @@ def send(sent_log, key, cap_decision=None):
     if not key:
         return NOT_READ, describe(NOT_READ, "an idempotency key", "none was derived")
     if key in sent_log:
-        return CONFIRMED, "NO ACTION - key " + str(key) + " was already sent (" + str(sent_log[key])
-                          + "); a duplicate would be a second email, so nothing was sent"
+        return CONFIRMED, ("NO ACTION - key " + str(key) + " was already sent (" + str(sent_log[key])
+                           + "); a duplicate would be a second email, so nothing was sent")
     if cap_decision and cap_decision[0] != 0:
         return cap_decision[0], "BLOCKED BEFORE SENDING - " + str(cap_decision[1])
     return CONFIRMED, "SEND - key " + str(key)

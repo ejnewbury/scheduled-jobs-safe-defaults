@@ -34,11 +34,11 @@ def claim(claims, job_id, worker, now, lease_minutes):
     age_min = (_day(now) - _day(claimed_at)).total_seconds() / 60 if claimed_at else None
 
     if row.get("done"):
-        return CONFIRMED, "NO ACTION - job " + str(job_id) + " is already done (by " + str(holder)
-                          + "); a second run would repeat the work, so nothing was done"
+        return CONFIRMED, ("NO ACTION - job " + str(job_id) + " is already done (by " + str(holder)
+                           + "); a second run would repeat the work, so nothing was done")
     if holder == worker:
-        return CONFIRMED, "NO ACTION - " + str(worker) + " already holds this claim ("
-                          + str(round(age_min, 1)) + " min old); re-claiming is not a second claim"
+        return CONFIRMED, ("NO ACTION - " + str(worker) + " already holds this claim ("
+                           + str(round(age_min, 1)) + " min old); re-claiming is not a second claim")
     if age_min is None:
         return NOT_READ, describe(NOT_READ, "the claim's start time", "the row has no claimed_at")
 
