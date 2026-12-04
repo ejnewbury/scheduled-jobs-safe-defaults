@@ -1,0 +1,1 @@
+{"job":"push-daily","as_of":"2026-03-01T10:00:00Z","lease_minutes":30,"interval_minutes":60,"last_run":"2026-02-28T10:00:00Z","recipient":"someone@example.com","cutoff":"2026-02-01T00:00:00Z","batch_limit":3,"counted_for":"2026-03-01","settings":{"job":"push-daily","batch_size":200,"timeout_seconds":60,"dry_run":true,"catch_up":false}}
