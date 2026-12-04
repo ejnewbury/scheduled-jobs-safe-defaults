@@ -19,7 +19,7 @@ def test_a_second_call_names_the_key_and_the_first_result():
 def test_a_key_that_cannot_be_derived_cannot_prove_uniqueness():
     key, problem = derive_key("push-daily", "", "2026-03-01")
     assert key is None and problem is not None and "missing: recipient" in problem
-    assert NOT_READ in problem
+    assert problem.startswith("NOT READ")  # the answer is the fact name, not the number
 
 
 def test_a_cap_block_is_reported_and_not_recorded_as_a_send():
